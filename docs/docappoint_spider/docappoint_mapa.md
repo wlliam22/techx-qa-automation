@@ -225,4 +225,58 @@
 ```
 
 ---
+---
 
+## ⚙️ Convenciones Técnicas de Backend (`docappoint-back`)
+* **Sin prefijo global:** Todas las rutas se montan en la raíz `/` (no usar `/api` ni `/v1`)[cite: 2].
+* **Autenticación y Sesiones:**
+  * Header: `Authorization: Bearer <token>`[cite: 2].
+  * Sin token responde `400 {"msg": "Token inexistente", "ok": false, "errorCode": 7}` (no `401`)[cite: 2].
+  * Token inválido o sesión revocada responde `401` (el servidor valida la sesión en BD; no usar JWTs firmados a mano)[cite: 2].
+  * Refresco rápido de sesiones y JWTs: `python docs/docappoint/refresh_doca_sessions.py --roles admin` (actualiza `.env` y `auth/docappoint_<rol>.json`).
+* **Contratos Clave Validados:**
+  * **Bitácora:** `GET /audit/events` (query params: `page`, `limit`, `from`, `to`, `actorId`, `patientId`, `entityType`, `action`, `accountId`)[cite: 2]. Para evitar leer eventos históricos en polling, enviar siempre `from` en ISO 8601 UTC[cite: 2].
+  * **Detalle de Bitácora:** `POST /audit/events/:sourceEventId/detail` (es `POST`, no `GET`)[cite: 2]. En el listado para admin, `change_set_before` y `change_set_after` siempre llegan `null`[cite: 2]. El arreglo de campos modificados se llama `change_fields`[cite: 2].
+  * **Flag de entorno:** Si `GET /audit/events` responde `404 {"ok": false, "message": "Audit read deshabilitado"}`, la ruta existe pero falta activar `AUDIT_READ_ENABLED` en Staging[cite: 2].
+  * **Secretarias (Admin):** `POST /secretarias`, `PATCH /secretarias/:id` (no `PUT`), `DELETE /secretarias/:id`[cite: 2, 4]. Al cambiar contraseña, la bitácora registra el campo como `contrasena` (`"sin cambio"` → `"cambiada"`)[cite: 4].
+  * **Documentos Legales (TyC):** `POST /tyc` con `type` en `terms | policies | security`, `version` formato `N.N` único por tipo, y `content` HTML con al menos un `h1–h6` y un `p`/`ul`/`ol`[cite: 2].
+  * **Categorías Predefinidas (API-only):** `POST /servicesLabs/categories/default` (sin body, idempotente, siempre `200`)[cite: 2].
+
+---
+
+## 🛠️ Reglas E2E / Playwright (Docappoint Web)
+* **No usar `wait_for_load_state("networkidle")`:** Las vistas autenticadas mantienen tráfico en segundo plano (notificaciones) y provocan `TimeoutError` de 30s. Usar `wait_until="domcontentloaded"` + `.wait_for(state="visible")` sobre el elemento objetivo.
+* **Comboboxes MUI:** El texto visible puede estar localizado en español mientras el enum real vive en `data-value`. Seleccionar y validar siempre por `li[role="option"][data-value="ENUM"]` con fallback a texto.
+* **Sin `data-testid` en Panel Admin:** Priorizar `get_by_role(...)` basado en Aria Snapshots[cite: 11, 14].
+
+---
+
+## 📍 Ruta: `/admin/audit?section=auditoria` (Admin)
+- **URL Final:** `https://docappoint-git-staging-tech-x.vercel.app/admin/audit?section=auditoria`[cite: 14]
+- **Nota de Navegación:** Entrar a `/admin/audit` sin query param abre por defecto la pestaña `"Verificación de Documentos"`[cite: 11, 12]. Para ir a bitácora usar `?section=auditoria` o hacer clic en el texto exacto `"Auditoria"` (sin tilde)[cite: 11, 14].
+
+### 🎛️ Selectores Estables (Aria)
+* Heading de confirmación: `get_by_text("Auditoria de eventos", exact=True)`[cite: 14]
+* Filtros: `get_by_role("combobox", name="Accion")`, `get_by_role("combobox", name="Entidad")`, `get_by_role("textbox", name="Actor ID")`, `get_by_role("textbox", name="Paciente ID")`[cite: 14]
+* Acciones: `get_by_role("button", name="Aplicar filtros")`, `get_by_role("button", name="Limpiar")`, `get_by_role("button", name="Exportar CSV")`, `get_by_role("button", name="Crear usuario auditor")`[cite: 14]
+* Tabla: `table tbody tr` | Botón de detalle por fila: `button "Ver"`[cite: 14]
+* **Horarios Ocupados (Público / Sesión Opcional):** `GET /turnosOcupados` (filtro opcional `?doctorId=`). Siempre responde `200` (nunca `401` ni `errorCode` con token vencido). Devuelve solo 8 campos (`id`, `date`, `horaMedico`, `doctorId`, `consultorioId`, `state`, `type`, `serviceDurationMinutes`) y agrega `userId` únicamente si el token pertenece al paciente dueño de la cita.
+
+// DocaKids 
+* **DocaKids — Lista de Menores:** `GET /docakids/by-guardian?email=<correo>` (exige sesión; sin relación responde `200 { ok: true, kids: [] }` sin `errorCode`).
+ * **DocaKids — Datos del Tutor:** `GET /docakids/guardian/:userId` (exige sesión + relación: menor, tutor, médico con cualquier cita, asistente de ese médico o admin; sin relación responde `404 { ok: false, msg: "No se encontró información de representante para este usuario." }` sin `errorCode`).
+
+ # Rutas y Reglas de Auditoría — Tarea #975 (Docappoint)
+
+| # | Flujo / Acción | Método y Ruta (verificar en `src/routes/`) | `action` | `entity_type` | `entity_id` / Regla de conteo |
+|---|---|---|---|---|---|
+| 1 | Expedientes de paciente | `GET .../getExpedienteByPatientId` | `READ` | `EXPEDIENTE` | Paciente (listado) |
+| 4 | Historia clínica | `GET .../historia-clinica` | `READ` | `HISTORIA_CLINICA` | Historia (o paciente si no existe) |
+| 8 | PDF de resultado | `GET .../getPdf` | `READ` | `LAB_ANALYSIS` | Análisis (`500` si falla bitácora) |
+| 17 | Contexto pre-registro | `GET .../preregistro-contexto/:citaId` | `READ` | `PREREGISTRO` | Cita (siempre que responda ok) |
+| 18 | Pre-registros | `GET .../getPreregistros` | `READ` | `PREREGISTRO` | 1 por paciente distinto |
+| E1 | Alta pre-registro | `POST .../createPreregistro` | `CREATE` | `PREREGISTRO` | Atómico (pre-reg + bloques + baja link + evento) |
+| E2 | Edición pre-registro | `PUT .../updatePreregistro/:id` | `UPDATE` | `PREREGISTRO` | Atómico + antes/después (solo auditor) |
+```[cite: 18]
+
+Como ya tienes el script para obtener los JWT y los IDs, puedes ir completando la columna de ruta exacta desde `src/routes/` de tu copia local y luego armamos el script de `pytest` sobre las rutas confirmadas. ¿Quieres que hagamos primero la tabla completa de las 19 lecturas + escrituras para que la llenes con los paths exactos de tu repo local?

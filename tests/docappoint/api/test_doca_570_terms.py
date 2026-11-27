@@ -5,6 +5,8 @@ import json
 import base64
 import uuid
 
+pytestmark = pytest.mark.priority_high
+
 # ==============================================================================
 # CONFIGURACIÓN BASE & ZERO TRUST (.env mapping)
 # ==============================================================================

@@ -3,6 +3,8 @@ import requests
 import pytest
 from colorama import Fore, Style
 
+pytestmark = pytest.mark.priority_high
+
 # Definimos los campos tóxicos que NUNCA deben viajar a un cliente no autorizado
 TOXIC_FIELDS = [
     "passwordResetExpires",

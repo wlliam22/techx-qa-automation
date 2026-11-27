@@ -2,6 +2,8 @@ import pytest
 from playwright.sync_api import APIRequestContext
 import os
 
+pytestmark = pytest.mark.priority_high
+
 @pytest.mark.security
 @pytest.mark.auto_ready
 def test_doca_61_sec_anonymous_doctor_data_minimization(playwright):

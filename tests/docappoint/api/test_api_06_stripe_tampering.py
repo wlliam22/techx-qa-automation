@@ -3,6 +3,8 @@ import requests
 import pytest
 from colorama import Fore, Style
 
+pytestmark = pytest.mark.priority_high
+
 BASE_URL = "https://test-docappoint.techxmx.com"
 ENDPOINT = "/stripe/advance-checkout"
 

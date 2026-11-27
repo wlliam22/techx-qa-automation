@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+pytestmark = pytest.mark.priority_high
+
 # ==============================================================================
 # CONFIGURACIÓN DEL ENTORNO Y SECRETS (Zero Trust)
 # ==============================================================================

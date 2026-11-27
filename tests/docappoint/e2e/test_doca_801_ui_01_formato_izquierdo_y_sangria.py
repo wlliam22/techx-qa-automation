@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+pytestmark = pytest.mark.priority_moderate
+
 # ==============================================================================
 # CONFIGURACIÓN DEL ENTORNO Y SECRETS (DOCA-801 UI)
 # ==============================================================================

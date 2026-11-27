@@ -7,6 +7,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+pytestmark = pytest.mark.priority_high
+
 # ==============================================================================
 # CONFIGURACIÓN Y SECRETS (DOCA-799)
 # ==============================================================================

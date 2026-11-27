@@ -5,6 +5,8 @@ import pytest
 from jsonschema import validate, ValidationError
 from colorama import Fore, Style
 
+pytestmark = pytest.mark.priority_high
+
 # Ruta al esquema congelado ("Deep Freeze")
 SCHEMA_PATH = os.path.join(os.path.dirname(__file__), '../../../schemas/docappoint/auth_login_schema.json')
 API_URL = "https://test-docappoint.techxmx.com/login" # Ajustar a la ruta real de Staging

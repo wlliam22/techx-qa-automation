@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+pytestmark = pytest.mark.priority_high
+
 # ==============================================================================
 # CONFIGURACIÓN BASE & ZERO TRUST (.env mapping)
 # ==============================================================================

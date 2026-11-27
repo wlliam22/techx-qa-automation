@@ -4,6 +4,7 @@ import re
 import pytest
 import requests
 from pathlib import Path
+from urllib.parse import urlsplit
 from playwright.sync_api import Browser, Page, TimeoutError as PWTimeoutError
 from dotenv import load_dotenv
 
@@ -24,9 +25,15 @@ LIMITE_3GB = 3_221_225_472
 # HELPERS COMPARTIDOS
 # ==============================================================================
 def apply_bypass_and_cors(context):
-    """Inyecta bypass Vercel + interceptor CORS."""
+    """Configura permisos de staging, bypass Vercel e interceptor CORS."""
+    parsed_url = urlsplit(WEB_URL)
+    origin = f"{parsed_url.scheme}://{parsed_url.netloc}"
+    context.grant_permissions(["local-network-access"], origin=origin)
+    print("[setup] Acceso a red local concedido solo al origen de staging.")
+
     if VERCEL_SECRET:
-        domain = re.sub(r"^https?://", "", WEB_URL).split("/")[0]
+        print("[setup] Vercel protection bypass configurado.")
+        domain = parsed_url.netloc
         context.add_cookies([{
             "name": "_vercel_jwt", "value": VERCEL_SECRET, "domain": domain,
             "path": "/", "httpOnly": True, "secure": True, "sameSite": "None"
@@ -46,20 +53,38 @@ def apply_bypass_and_cors(context):
             route.continue_()
     context.route("**/api/**", _route_handler)
     context.route("**/auth/**", _route_handler)
+    context.route("**/*.tech-x.vercel.app/**", _route_handler)
 
 
 def login_admin(page: Page):
     """Login con reintento."""
+    auth_statuses = []
+    page.on(
+        "response",
+        lambda response: auth_statuses.append(response.status)
+        if "/api/auth/signin" in response.url
+        else None,
+    )
     for intento in range(2):
         try:
+            print(f"[login] Iniciando sesión de administrador (intento {intento + 1}).")
             page.goto("/login", wait_until="domcontentloaded", timeout=20000)
             page.locator('input[type="email"]').first.wait_for(state="visible", timeout=10000)
             page.locator('input[type="email"]').first.fill(ADMIN_EMAIL)
             page.locator('input[type="password"]').first.fill(ADMIN_PASS)
             page.get_by_role("button", name=re.compile("Iniciar|Entrar|Login", re.I)).first.click()
-            page.wait_for_url(lambda url: "/login" not in url, timeout=15000)
+            page.wait_for_url(
+                lambda url: "/login" not in url,
+                wait_until="commit",
+                timeout=15000,
+            )
+            print("[login] Sesión de administrador iniciada.")
             return
         except PWTimeoutError:
+            print(
+                f"[login] Tiempo agotado en {page.url}; "
+                f"estado(s) de autenticación: {auth_statuses or 'sin respuesta observada'}."
+            )
             if intento == 1:
                 raise
 

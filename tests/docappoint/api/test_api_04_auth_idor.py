@@ -3,6 +3,8 @@ import requests
 import pytest
 from colorama import Fore, Style
 
+pytestmark = pytest.mark.priority_high
+
 BASE_URL = "https://test-docappoint.techxmx.com"
 # ID ficticio simulando a una víctima (otro médico o paciente)
 VICTIM_TARGET_ID = "884d10a7-b220-4e74-84f9-305725b36d80"

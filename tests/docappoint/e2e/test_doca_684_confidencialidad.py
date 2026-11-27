@@ -6,6 +6,8 @@ import pdfplumber
 
 load_dotenv()
 
+pytestmark = pytest.mark.priority_high
+
 # ==============================================================================
 # CONFIGURACIÓN DEL ENTORNO (DOCA-684)
 # ==============================================================================

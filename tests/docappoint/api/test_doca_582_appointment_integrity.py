@@ -4,6 +4,8 @@ from playwright.sync_api import sync_playwright
 import json
 import base64
 
+pytestmark = pytest.mark.priority_high
+
 # ==============================================================================
 # CONFIGURACIÓN BASE & ZERO TRUST (.env mapping multi-rol)
 # ==============================================================================

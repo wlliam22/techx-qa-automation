@@ -4,6 +4,8 @@ from pages.docappoint.login_page import LoginPage
 from pages.docappoint.catalog_page import CatalogPage
 import os
 
+pytestmark = pytest.mark.priority_high
+
 @pytest.mark.functional
 @pytest.mark.auto_ready
 def test_doca_sch_01_patient_book_no_advance_auto_accept(page: Page):

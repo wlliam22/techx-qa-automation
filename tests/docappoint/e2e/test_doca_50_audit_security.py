@@ -4,6 +4,8 @@ from pages.base_page import BasePage
 from pages.docappoint.login_page import LoginPage
 import os
 
+pytestmark = pytest.mark.priority_high
+
 @pytest.mark.security
 @pytest.mark.auto_ready
 def test_doca_50_sec_01_audit_data_minimization(page: Page):

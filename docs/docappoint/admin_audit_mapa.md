@@ -1,0 +1,592 @@
+# 🗺️ Mapa Admin Auditoría - Docappoint
+- **URL Final:** `https://docappoint-git-staging-tech-x.vercel.app/admin/audit?section=auditoria`
+- **Screenshot:** `docs\docappoint_spider\screenshot_admin_audit.png`
+
+## 🎛️ Controles Interactivos Detectados
+| Tag | Role | Name / ID | data-testid | Placeholder / Aria-Label | Texto |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `button` | `` | `` | `` | `` | Chats |
+| `button` | `` | `` | `` | `` | Pacientes |
+| `button` | `` | `` | `` | `` | Perfil |
+| `button` | `` | `` | `` | `` | Citas |
+| `button` | `` | `` | `` | `` | Dashboard |
+| `button` | `` | `` | `` | `` | Admin |
+| `button` | `` | `` | `` | `` | Cerrar Sesión |
+| `button` | `` | `` | `` | `` | Crear usuario auditor |
+| `input` | `` | `:r8:` | `` | `` |  |
+| `input` | `` | `:r9:` | `` | `` |  |
+| `div` | `combobox` | `:ra:` | `` | `` | ​ |
+| `input` | `` | `` | `` | `` |  |
+| `div` | `combobox` | `:rc:` | `` | `` | ​ |
+| `input` | `` | `` | `` | `` |  |
+| `input` | `` | `:re:` | `` | `` |  |
+| `input` | `` | `:rf:` | `` | `` |  |
+| `div` | `combobox` | `:rg:` | `` | `` | 20 |
+| `input` | `` | `` | `` | `` |  |
+| `button` | `` | `` | `` | `` | Aplicar filtros |
+| `button` | `` | `` | `` | `` | Limpiar |
+| `button` | `` | `` | `` | `` | Exportar CSV |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `` | Ver |
+| `button` | `` | `` | `` | `Go to previous page` |  |
+| `button` | `` | `` | `` | `page 1` | 1 |
+| `button` | `` | `` | `` | `Go to page 2` | 2 |
+| `button` | `` | `` | `` | `Go to page 3` | 3 |
+| `button` | `` | `` | `` | `Go to page 4` | 4 |
+| `button` | `` | `` | `` | `Go to page 5` | 5 |
+| `button` | `` | `` | `` | `Go to page 14` | 14 |
+| `button` | `` | `` | `` | `Go to next page` |  |
+| `button` | `` | `` | `` | `notificaciones` | 9 |
+
+## 🎭 Aria Snapshot
+```yaml
+- img
+- list:
+  - button "Chats Chats":
+    - img "Chats"
+    - paragraph: Chats
+  - button "Pacientes":
+    - img
+    - paragraph: Pacientes
+  - button "Perfil":
+    - img
+    - paragraph: Perfil
+  - button "Citas":
+    - img
+    - paragraph: Citas
+  - button "Dashboard":
+    - img
+    - paragraph: Dashboard
+  - button "Admin" [disabled]:
+    - img
+    - paragraph: Admin
+- button "Cerrar Sesión":
+  - img
+  - paragraph: Cerrar Sesión
+- paragraph: Panel de Administración
+- paragraph: Sistema de Verificación y Gestión de Membresías
+- paragraph: Pendientes
+- paragraph: "391"
+- paragraph: Aprobados
+- paragraph: "85"
+- paragraph: Rechazados
+- paragraph: "0"
+- paragraph: Total
+- paragraph: "394"
+- paragraph: Verificación de Documentos
+- paragraph: Especialidades
+- paragraph: Membresías
+- paragraph: Categorías de servicios
+- paragraph: Asistentes médicos
+- paragraph: Consultorios
+- paragraph: Sesiones
+- paragraph: Licencias
+- paragraph: Hospitales
+- paragraph: Liquidaciones
+- paragraph: Políticas y Términos
+- paragraph: Rate limit (IPs)
+- paragraph: Zonas horarias
+- paragraph: Auditoria
+- paragraph: Usuario auditor
+- paragraph: No hay un usuario auditor activo. Solo esa cuenta puede ver el contenido clínico de los eventos.
+- button "Crear usuario auditor"
+- paragraph: Auditoria de eventos
+- paragraph: Visualiza eventos de auditoria con filtros, detalle del cambio y exportacion.
+- text: Desde
+- textbox "Desde"
+- text: Hasta
+- textbox "Hasta"
+- text: Accion
+- combobox "Accion"
+- text: Entidad
+- combobox "Entidad"
+- text: Actor ID
+- textbox "Actor ID"
+- text: Paciente ID
+- textbox "Paciente ID"
+- text: Resultados por pagina
+- combobox "Resultados por pagina 20": "20"
+- button "Aplicar filtros"
+- button "Limpiar"
+- button "Exportar CSV"
+- paragraph: Total filtrado
+- paragraph: "276"
+- paragraph: Eventos en pagina actual
+- paragraph: "20"
+- paragraph: Pagina actual
+- paragraph: "1"
+- table:
+  - rowgroup:
+    - row "Fecha Actor Paciente Accion Entidad Modulo Ruta Campos Motivo Comentario Detalle":
+      - columnheader "Fecha"
+      - columnheader "Actor"
+      - columnheader "Paciente"
+      - columnheader "Accion"
+      - columnheader "Entidad"
+      - columnheader "Modulo"
+      - columnheader "Ruta"
+      - columnheader "Campos"
+      - columnheader "Motivo"
+      - columnheader "Comentario"
+      - columnheader "Detalle"
+  - rowgroup:
+    - row "24/11/2026, 2:47:13 p.m. William Parral admin - LOGIN_SUCCESS USER_ACCOUNT de5d2dea-8448-4fef-9086-f75b9bb7e0d0 auth /login - - - Ver":
+      - cell "24/11/2026, 2:47:13 p.m."
+      - cell "William Parral admin":
+        - paragraph: William Parral
+        - paragraph: admin
+      - cell "-":
+        - paragraph: "-"
+      - cell "LOGIN_SUCCESS"
+      - cell "USER_ACCOUNT de5d2dea-8448-4fef-9086-f75b9bb7e0d0":
+        - paragraph: USER_ACCOUNT
+        - paragraph: de5d2dea-8448-4fef-9086-f75b9bb7e0d0
+      - cell "auth"
+      - cell "/login":
+        - paragraph: /login
+      - cell "-":
+        - paragraph: "-"
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 2:30:54 p.m. Bio Bio Lab2015 Laboratorio user - ACCESS_DENIED ACCESS_CASE AUDIT_READ accessControl /audit/events reason - - Ver":
+      - cell "24/11/2026, 2:30:54 p.m."
+      - cell "Bio Bio Lab2015 Laboratorio user":
+        - paragraph: Bio Bio Lab2015 Laboratorio
+        - paragraph: user
+      - cell "-":
+        - paragraph: "-"
+      - cell "ACCESS_DENIED"
+      - cell "ACCESS_CASE AUDIT_READ":
+        - paragraph: ACCESS_CASE
+        - paragraph: AUDIT_READ
+      - cell "accessControl"
+      - cell "/audit/events":
+        - paragraph: /audit/events
+      - cell "reason":
+        - paragraph: reason
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 2:30:43 p.m. William Parral admin - UPDATE USER_ACCOUNT 05a277e1-db94-4184-8de7-d40a95ded47d userAccount /users/05a277e1-db94-4184-8de7-d40a95ded47d phone - - Ver":
+      - cell "24/11/2026, 2:30:43 p.m."
+      - cell "William Parral admin":
+        - paragraph: William Parral
+        - paragraph: admin
+      - cell "-":
+        - paragraph: "-"
+      - cell "UPDATE"
+      - cell "USER_ACCOUNT 05a277e1-db94-4184-8de7-d40a95ded47d":
+        - paragraph: USER_ACCOUNT
+        - paragraph: 05a277e1-db94-4184-8de7-d40a95ded47d
+      - cell "userAccount"
+      - cell "/users/05a277e1-db94-4184-8de7-d40a95ded47d":
+        - paragraph: /users/05a277e1-db94-4184-8de7-d40a95ded47d
+      - cell "phone":
+        - paragraph: phone
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 2:30:32 p.m. William Parral admin - CREATE LEGAL_DOCUMENT 4841f798-7b49-4227-860d-01fe98b76a16 legalDocuments /tyc publishedAt, type, version - - Ver":
+      - cell "24/11/2026, 2:30:32 p.m."
+      - cell "William Parral admin":
+        - paragraph: William Parral
+        - paragraph: admin
+      - cell "-":
+        - paragraph: "-"
+      - cell "CREATE"
+      - cell "LEGAL_DOCUMENT 4841f798-7b49-4227-860d-01fe98b76a16":
+        - paragraph: LEGAL_DOCUMENT
+        - paragraph: 4841f798-7b49-4227-860d-01fe98b76a16
+      - cell "legalDocuments"
+      - cell "/tyc":
+        - paragraph: /tyc
+      - cell "publishedAt, type, version":
+        - paragraph: publishedAt, type, version
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 2:30:27 p.m. William Parral admin - DELETE SECRETARIA_ACCOUNT fb9cec2c-4430-4927-9218-3315e084a1b6 secretarias /secretarias/fb9cec2c-4430-4927-9218-3315e084a1b6 doctorIds, lastName, name, phone, username - - Ver":
+      - cell "24/11/2026, 2:30:27 p.m."
+      - cell "William Parral admin":
+        - paragraph: William Parral
+        - paragraph: admin
+      - cell "-":
+        - paragraph: "-"
+      - cell "DELETE"
+      - cell "SECRETARIA_ACCOUNT fb9cec2c-4430-4927-9218-3315e084a1b6":
+        - paragraph: SECRETARIA_ACCOUNT
+        - paragraph: fb9cec2c-4430-4927-9218-3315e084a1b6
+      - cell "secretarias"
+      - cell "/secretarias/fb9cec2c-4430-4927-9218-3315e084a1b6":
+        - paragraph: /secretarias/fb9cec2c-4430-4927-9218-3315e084a1b6
+      - cell "doctorIds, lastName, name, phone, username":
+        - paragraph: doctorIds, lastName, name, phone, username
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 2:30:22 p.m. William Parral admin - PASSWORD_CHANGED SECRETARIA_ACCOUNT fb9cec2c-4430-4927-9218-3315e084a1b6 auth /secretarias/fb9cec2c-4430-4927-9218-3315e084a1b6 reason - - Ver":
+      - cell "24/11/2026, 2:30:22 p.m."
+      - cell "William Parral admin":
+        - paragraph: William Parral
+        - paragraph: admin
+      - cell "-":
+        - paragraph: "-"
+      - cell "PASSWORD_CHANGED"
+      - cell "SECRETARIA_ACCOUNT fb9cec2c-4430-4927-9218-3315e084a1b6":
+        - paragraph: SECRETARIA_ACCOUNT
+        - paragraph: fb9cec2c-4430-4927-9218-3315e084a1b6
+      - cell "auth"
+      - cell "/secretarias/fb9cec2c-4430-4927-9218-3315e084a1b6":
+        - paragraph: /secretarias/fb9cec2c-4430-4927-9218-3315e084a1b6
+      - cell "reason":
+        - paragraph: reason
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 2:30:22 p.m. William Parral admin - UPDATE SECRETARIA_ACCOUNT fb9cec2c-4430-4927-9218-3315e084a1b6 secretarias /secretarias/fb9cec2c-4430-4927-9218-3315e084a1b6 contrasena, phone - - Ver":
+      - cell "24/11/2026, 2:30:22 p.m."
+      - cell "William Parral admin":
+        - paragraph: William Parral
+        - paragraph: admin
+      - cell "-":
+        - paragraph: "-"
+      - cell "UPDATE"
+      - cell "SECRETARIA_ACCOUNT fb9cec2c-4430-4927-9218-3315e084a1b6":
+        - paragraph: SECRETARIA_ACCOUNT
+        - paragraph: fb9cec2c-4430-4927-9218-3315e084a1b6
+      - cell "secretarias"
+      - cell "/secretarias/fb9cec2c-4430-4927-9218-3315e084a1b6":
+        - paragraph: /secretarias/fb9cec2c-4430-4927-9218-3315e084a1b6
+      - cell "contrasena, phone":
+        - paragraph: contrasena, phone
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 2:30:19 p.m. William Parral admin - PASSWORD_CHANGED SECRETARIA_ACCOUNT fb9cec2c-4430-4927-9218-3315e084a1b6 auth /secretarias reason - - Ver":
+      - cell "24/11/2026, 2:30:19 p.m."
+      - cell "William Parral admin":
+        - paragraph: William Parral
+        - paragraph: admin
+      - cell "-":
+        - paragraph: "-"
+      - cell "PASSWORD_CHANGED"
+      - cell "SECRETARIA_ACCOUNT fb9cec2c-4430-4927-9218-3315e084a1b6":
+        - paragraph: SECRETARIA_ACCOUNT
+        - paragraph: fb9cec2c-4430-4927-9218-3315e084a1b6
+      - cell "auth"
+      - cell "/secretarias":
+        - paragraph: /secretarias
+      - cell "reason":
+        - paragraph: reason
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 2:30:19 p.m. William Parral admin - CREATE SECRETARIA_ACCOUNT fb9cec2c-4430-4927-9218-3315e084a1b6 secretarias /secretarias lastName, name, phone, username - - Ver":
+      - cell "24/11/2026, 2:30:19 p.m."
+      - cell "William Parral admin":
+        - paragraph: William Parral
+        - paragraph: admin
+      - cell "-":
+        - paragraph: "-"
+      - cell "CREATE"
+      - cell "SECRETARIA_ACCOUNT fb9cec2c-4430-4927-9218-3315e084a1b6":
+        - paragraph: SECRETARIA_ACCOUNT
+        - paragraph: fb9cec2c-4430-4927-9218-3315e084a1b6
+      - cell "secretarias"
+      - cell "/secretarias":
+        - paragraph: /secretarias
+      - cell "lastName, name, phone, username":
+        - paragraph: lastName, name, phone, username
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 2:11:56 p.m. Bio Bio Lab2015 Laboratorio user - ACCESS_DENIED ACCESS_CASE AUDIT_READ accessControl /audit/events reason - - Ver":
+      - cell "24/11/2026, 2:11:56 p.m."
+      - cell "Bio Bio Lab2015 Laboratorio user":
+        - paragraph: Bio Bio Lab2015 Laboratorio
+        - paragraph: user
+      - cell "-":
+        - paragraph: "-"
+      - cell "ACCESS_DENIED"
+      - cell "ACCESS_CASE AUDIT_READ":
+        - paragraph: ACCESS_CASE
+        - paragraph: AUDIT_READ
+      - cell "accessControl"
+      - cell "/audit/events":
+        - paragraph: /audit/events
+      - cell "reason":
+        - paragraph: reason
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 2:11:49 p.m. William Parral admin - CREATE SERVICE_CATEGORY a7c4bfbf-57bb-4971-aa5a-41a07e983fb7 servicesLabs /servicesLabs/categories/default name, status - - Ver":
+      - cell "24/11/2026, 2:11:49 p.m."
+      - cell "William Parral admin":
+        - paragraph: William Parral
+        - paragraph: admin
+      - cell "-":
+        - paragraph: "-"
+      - cell "CREATE"
+      - cell "SERVICE_CATEGORY a7c4bfbf-57bb-4971-aa5a-41a07e983fb7":
+        - paragraph: SERVICE_CATEGORY
+        - paragraph: a7c4bfbf-57bb-4971-aa5a-41a07e983fb7
+      - cell "servicesLabs"
+      - cell "/servicesLabs/categories/default":
+        - paragraph: /servicesLabs/categories/default
+      - cell "name, status":
+        - paragraph: name, status
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 2:11:45 p.m. William Parral admin - UPDATE USER_ACCOUNT 05a277e1-db94-4184-8de7-d40a95ded47d userAccount /users/05a277e1-db94-4184-8de7-d40a95ded47d phone - - Ver":
+      - cell "24/11/2026, 2:11:45 p.m."
+      - cell "William Parral admin":
+        - paragraph: William Parral
+        - paragraph: admin
+      - cell "-":
+        - paragraph: "-"
+      - cell "UPDATE"
+      - cell "USER_ACCOUNT 05a277e1-db94-4184-8de7-d40a95ded47d":
+        - paragraph: USER_ACCOUNT
+        - paragraph: 05a277e1-db94-4184-8de7-d40a95ded47d
+      - cell "userAccount"
+      - cell "/users/05a277e1-db94-4184-8de7-d40a95ded47d":
+        - paragraph: /users/05a277e1-db94-4184-8de7-d40a95ded47d
+      - cell "phone":
+        - paragraph: phone
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 2:11:33 p.m. William Parral admin - CREATE LEGAL_DOCUMENT 16d41642-1065-4f0a-951a-30c2a79c216f legalDocuments /tyc publishedAt, type, version - - Ver":
+      - cell "24/11/2026, 2:11:33 p.m."
+      - cell "William Parral admin":
+        - paragraph: William Parral
+        - paragraph: admin
+      - cell "-":
+        - paragraph: "-"
+      - cell "CREATE"
+      - cell "LEGAL_DOCUMENT 16d41642-1065-4f0a-951a-30c2a79c216f":
+        - paragraph: LEGAL_DOCUMENT
+        - paragraph: 16d41642-1065-4f0a-951a-30c2a79c216f
+      - cell "legalDocuments"
+      - cell "/tyc":
+        - paragraph: /tyc
+      - cell "publishedAt, type, version":
+        - paragraph: publishedAt, type, version
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 2:11:27 p.m. William Parral admin - DELETE SECRETARIA_ACCOUNT 4737487d-c998-4ad8-a527-6987da0cb462 secretarias /secretarias/4737487d-c998-4ad8-a527-6987da0cb462 doctorIds, lastName, name, phone, username - - Ver":
+      - cell "24/11/2026, 2:11:27 p.m."
+      - cell "William Parral admin":
+        - paragraph: William Parral
+        - paragraph: admin
+      - cell "-":
+        - paragraph: "-"
+      - cell "DELETE"
+      - cell "SECRETARIA_ACCOUNT 4737487d-c998-4ad8-a527-6987da0cb462":
+        - paragraph: SECRETARIA_ACCOUNT
+        - paragraph: 4737487d-c998-4ad8-a527-6987da0cb462
+      - cell "secretarias"
+      - cell "/secretarias/4737487d-c998-4ad8-a527-6987da0cb462":
+        - paragraph: /secretarias/4737487d-c998-4ad8-a527-6987da0cb462
+      - cell "doctorIds, lastName, name, phone, username":
+        - paragraph: doctorIds, lastName, name, phone, username
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 2:11:22 p.m. William Parral admin - PASSWORD_CHANGED SECRETARIA_ACCOUNT 4737487d-c998-4ad8-a527-6987da0cb462 auth /secretarias reason - - Ver":
+      - cell "24/11/2026, 2:11:22 p.m."
+      - cell "William Parral admin":
+        - paragraph: William Parral
+        - paragraph: admin
+      - cell "-":
+        - paragraph: "-"
+      - cell "PASSWORD_CHANGED"
+      - cell "SECRETARIA_ACCOUNT 4737487d-c998-4ad8-a527-6987da0cb462":
+        - paragraph: SECRETARIA_ACCOUNT
+        - paragraph: 4737487d-c998-4ad8-a527-6987da0cb462
+      - cell "auth"
+      - cell "/secretarias":
+        - paragraph: /secretarias
+      - cell "reason":
+        - paragraph: reason
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 2:11:22 p.m. William Parral admin - CREATE SECRETARIA_ACCOUNT 4737487d-c998-4ad8-a527-6987da0cb462 secretarias /secretarias lastName, name, phone, username - - Ver":
+      - cell "24/11/2026, 2:11:22 p.m."
+      - cell "William Parral admin":
+        - paragraph: William Parral
+        - paragraph: admin
+      - cell "-":
+        - paragraph: "-"
+      - cell "CREATE"
+      - cell "SECRETARIA_ACCOUNT 4737487d-c998-4ad8-a527-6987da0cb462":
+        - paragraph: SECRETARIA_ACCOUNT
+        - paragraph: 4737487d-c998-4ad8-a527-6987da0cb462
+      - cell "secretarias"
+      - cell "/secretarias":
+        - paragraph: /secretarias
+      - cell "lastName, name, phone, username":
+        - paragraph: lastName, name, phone, username
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 12:40:18 p.m. Bio Bio Lab2015 Laboratorio user 29d353a0-012a-4c68-bf29-93f05546703b READ LAB_ANALYSIS 29d353a0-012a-4c68-bf29-93f05546703b analisis /getExpedientesByLaboratorioId?id_laboratorio=ce5b8b4c-22ec-4747-9ebd-a248c692aff9&page=1&limit=3&order=desc&origin=medico analisisIds - - Ver":
+      - cell "24/11/2026, 12:40:18 p.m."
+      - cell "Bio Bio Lab2015 Laboratorio user":
+        - paragraph: Bio Bio Lab2015 Laboratorio
+        - paragraph: user
+      - cell "29d353a0-012a-4c68-bf29-93f05546703b":
+        - paragraph: 29d353a0-012a-4c68-bf29-93f05546703b
+      - cell "READ"
+      - cell "LAB_ANALYSIS 29d353a0-012a-4c68-bf29-93f05546703b":
+        - paragraph: LAB_ANALYSIS
+        - paragraph: 29d353a0-012a-4c68-bf29-93f05546703b
+      - cell "analisis"
+      - cell "/getExpedientesByLaboratorioId?id_laboratorio=ce5b8b4c-22ec-4747-9ebd-a248c692aff9&page=1&limit=3&order=desc&origin=medico":
+        - paragraph: /getExpedientesByLaboratorioId?id_laboratorio=ce5b8b4c-22ec-4747-9ebd-a248c692aff9&page=1&limit=3&order=desc&origin=medico
+      - cell "analisisIds":
+        - paragraph: analisisIds
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 12:40:17 p.m. Bio Bio Lab2015 Laboratorio user 29d353a0-012a-4c68-bf29-93f05546703b READ LAB_ANALYSIS 29d353a0-012a-4c68-bf29-93f05546703b analisis /getExpedientesByLaboratorioId?id_laboratorio=ce5b8b4c-22ec-4747-9ebd-a248c692aff9&Page=1&limit=1&order=desc analisisIds - - Ver":
+      - cell "24/11/2026, 12:40:17 p.m."
+      - cell "Bio Bio Lab2015 Laboratorio user":
+        - paragraph: Bio Bio Lab2015 Laboratorio
+        - paragraph: user
+      - cell "29d353a0-012a-4c68-bf29-93f05546703b":
+        - paragraph: 29d353a0-012a-4c68-bf29-93f05546703b
+      - cell "READ"
+      - cell "LAB_ANALYSIS 29d353a0-012a-4c68-bf29-93f05546703b":
+        - paragraph: LAB_ANALYSIS
+        - paragraph: 29d353a0-012a-4c68-bf29-93f05546703b
+      - cell "analisis"
+      - cell "/getExpedientesByLaboratorioId?id_laboratorio=ce5b8b4c-22ec-4747-9ebd-a248c692aff9&Page=1&limit=1&order=desc":
+        - paragraph: /getExpedientesByLaboratorioId?id_laboratorio=ce5b8b4c-22ec-4747-9ebd-a248c692aff9&Page=1&limit=1&order=desc
+      - cell "analisisIds":
+        - paragraph: analisisIds
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 12:40:12 p.m. Bio Bio Lab2015 Laboratorio user - LOGIN_SUCCESS USER_ACCOUNT ce5b8b4c-22ec-4747-9ebd-a248c692aff9 auth /login - - - Ver":
+      - cell "24/11/2026, 12:40:12 p.m."
+      - cell "Bio Bio Lab2015 Laboratorio user":
+        - paragraph: Bio Bio Lab2015 Laboratorio
+        - paragraph: user
+      - cell "-":
+        - paragraph: "-"
+      - cell "LOGIN_SUCCESS"
+      - cell "USER_ACCOUNT ce5b8b4c-22ec-4747-9ebd-a248c692aff9":
+        - paragraph: USER_ACCOUNT
+        - paragraph: ce5b8b4c-22ec-4747-9ebd-a248c692aff9
+      - cell "auth"
+      - cell "/login":
+        - paragraph: /login
+      - cell "-":
+        - paragraph: "-"
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+    - row "24/11/2026, 9:40:33 a.m. William Parral admin - LOGIN_SUCCESS USER_ACCOUNT de5d2dea-8448-4fef-9086-f75b9bb7e0d0 auth /login - - - Ver":
+      - cell "24/11/2026, 9:40:33 a.m."
+      - cell "William Parral admin":
+        - paragraph: William Parral
+        - paragraph: admin
+      - cell "-":
+        - paragraph: "-"
+      - cell "LOGIN_SUCCESS"
+      - cell "USER_ACCOUNT de5d2dea-8448-4fef-9086-f75b9bb7e0d0":
+        - paragraph: USER_ACCOUNT
+        - paragraph: de5d2dea-8448-4fef-9086-f75b9bb7e0d0
+      - cell "auth"
+      - cell "/login":
+        - paragraph: /login
+      - cell "-":
+        - paragraph: "-"
+      - cell "-"
+      - cell "-":
+        - paragraph: "-"
+      - cell "Ver":
+        - button "Ver"
+- paragraph: "Mostrando pagina 1 de 14. Total: 276"
+- navigation "pagination navigation":
+  - list:
+    - listitem:
+      - button "Go to previous page" [disabled]
+    - listitem:
+      - button "page 1": "1"
+    - listitem:
+      - button "Go to page 2": "2"
+    - listitem:
+      - button "Go to page 3": "3"
+    - listitem:
+      - button "Go to page 4": "4"
+    - listitem:
+      - button "Go to page 5": "5"
+    - listitem: …
+    - listitem:
+      - button "Go to page 14": "14"
+    - listitem:
+      - button "Go to next page"
+- button "notificaciones": "9"
+```
